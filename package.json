@@ -1,0 +1,16 @@
+{
+  "name": "1969-tattoo",
+  "version": "1.0.0",
+  "description": "Premium tattoo studio website for 1969 Tattoo in Oslo, Norway",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx live-server --port=3000",
+    "start": "npx live-server --port=3000"
+  },
+  "keywords": ["tattoo", "studio", "oslo", "1969"],
+  "author": "1969 Tattoo",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

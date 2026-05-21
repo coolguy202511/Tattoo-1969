@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="1969 Tattoo - Premium egendesignet tatoveringsstudio i Toftes gate, Oslo, Norge. Dyktige kunstnere, egendesignede motiver, privat studioatmosfære.">
+  <meta name="keywords" content="tatovering, studio, Oslo, Norge, egendesignet tatovering, blackwork">
+  <meta name="author" content="1969 Tattoo">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="1969 Tattoo - Premium Tatoveringsstudio i Oslo">
+  <meta property="og:description" content="Egendesignet tatoveringsstudio i Toftes gate, Oslo. Dyktige kunstnere, egendesignede motiver.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nb_NO">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%98%94%3C/text%3E%3C/svg%3E">
+
+  <title>1969 Tattoo | Egendesignet Tatoveringsstudio i Oslo, Norge</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+    :root {
+      --color-bg: #0a0a0a;
+      --color-bg-secondary: #141414;
+      --color-bg-tertiary: #1a1a1a;
+      --color-text: #f5f5f0;
+      --color-text-muted: #a0a0a0;
+      --color-accent: #8b2323;
+      --color-accent-light: #a83232;
+      --color-gold: #c9a227;
+      --color-border: #2a2a2a;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', -apple-system, sans-serif;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Noise Overlay */
+    .noise-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Cursor */
+    @media (pointer: fine) {
+      .cursor {
+        position: fixed;
+        width: 20px;
+        height: 20px;
+        border: 1px solid var(--color-text);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 10000;
+        transition: transform 0.1s ease, opacity 0.3s ease;
+        mix-blend-mode: difference;
+      }
+
+      .cursor-glow {
+        position: fixed;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(139, 35, 35, 0.12) 0%, transparent 70%);
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+      }
+
+      .cursor.hover {
+        transform: scale(2);
+        background: rgba(139, 35, 35, 0.3);
+        border-color: var(--color-accent);
+      }
+    }
+
+    /* Scroll Progress */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-gold));
+      z-index: 9997;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: var(--transition);
+      background: transparent;
+    }
+
+    nav.scrolled {
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 4rem;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--color-text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--color-accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--color-accent);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--color-text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 10px;
+      background: none;
+      border: none;
+    }
+
+    .nav-toggle span {
+      width: 25px;
+      height: 2px;
+      background: var(--color-text);
+      transition: var(--transition);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--color-bg);
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+      z-index: 0;
+    }
+
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(ellipse at 20% 80%, rgba(139, 35, 35, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(201, 162, 39, 0.08) 0%, transparent 50%);
+    }
+
+    .hero-pattern {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L30 60M0 30L60 30' stroke='%232a2a2a' stroke-width='0.5' fill='none'/%3E%3C/svg%3E");
+      opacity: 0.3;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 900px;
+      padding: 0 2rem;
+    }
+
+    .hero-subtitle {
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.8s ease forwards 0.3s;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 12vw, 10rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.8s ease forwards 0.5s;
+    }
+
+    .hero-title span {
+      display: block;
+      color: var(--color-text-muted);
+      font-size: 0.4em;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      margin-top: 1rem;
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      color: var(--color-text-muted);
+      margin-bottom: 3rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.8s ease forwards 0.7s;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.8s ease forwards 0.9s;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--color-accent);
+      color: var(--color-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(139, 35, 35, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-text);
+      border: 1px solid var(--color-border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--color-text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--color-text-muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards 1.2s;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--color-accent), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.5; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+
+    /* Section Styles */
+    section {
+      padding: 8rem 4rem;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 1px;
+      background: var(--color-accent);
+      margin: 1.5rem auto 0;
+    }
+
+    /* About Section */
+    .about {
+      background: var(--color-bg-secondary);
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      color: var(--color-text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .about-text p:first-of-type::first-letter {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      float: left;
+      line-height: 0.8;
+      margin-right: 0.5rem;
+      color: var(--color-accent);
+    }
+
+    .about-image {
+      position: relative;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, var(--color-bg-tertiary) 0%, var(--color-bg) 100%);
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+    }
+
+    .about-image::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60%;
+      height: 60%;
+      background: var(--color-accent);
+      opacity: 0.1;
+      border-radius: 50%;
+      filter: blur(40px);
+    }
+
+    .about-image-placeholder {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 8rem;
+      color: var(--color-border);
+      opacity: 0.3;
+    }
+
+    /* Artists Section */
+    .artists {
+      background: var(--color-bg);
+    }
+
+    .artists-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .artist-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      padding: 2rem;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .artist-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+      transform: translateX(-100%);
+      transition: var(--transition);
+    }
+
+    .artist-card:hover::before {
+      transform: translateX(100%);
+    }
+
+    .artist-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--color-accent);
+    }
+
+    .artist-image {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin: 0 auto 1.5rem;
+      background: linear-gradient(135deg, var(--color-bg-tertiary), var(--color-bg));
+      border: 2px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 3rem;
+      color: var(--color-text-muted);
+    }
+
+    .artist-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .artist-specialty {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 1rem;
+    }
+
+    .artist-bio {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+    }
+
+    /* Gallery Section */
+    .gallery {
+      background: var(--color-bg-secondary);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 1;
+      background: var(--color-bg-tertiary);
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--color-border);
+      transition: var(--transition);
+    }
+
+    .gallery-item:nth-child(1) { grid-row: span 2; }
+    .gallery-item:nth-child(5) { grid-column: span 2; }
+    .gallery-item:nth-child(8) { grid-row: span 2; }
+
+    .gallery-item:hover {
+      border-color: var(--color-accent);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+      opacity: 0.7;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+      opacity: 1;
+    }
+
+    .gallery-placeholder {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 3rem;
+      color: var(--color-border);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(10, 10, 10, 0.8), transparent);
+      opacity: 0;
+      transition: var(--transition);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-overlay span {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 10, 10, 0.95);
+      z-index: 10001;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 90%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 80vh;
+      border: 1px solid var(--color-border);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      font-size: 2rem;
+      color: var(--color-text);
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .lightbox-close:hover {
+      color: var(--color-accent);
+    }
+
+    /* Booking Section */
+    .booking {
+      background: var(--color-bg);
+    }
+
+    .booking-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--color-bg-secondary);
+      padding: 3rem;
+      border: 1px solid var(--color-border);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem;
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .form-group select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23a0a0a0' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+    }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    /* Studio Info Section */
+    .studio-info {
+      background: var(--color-bg-secondary);
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .info-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .info-item p {
+      color: var(--color-text-muted);
+      line-height: 1.8;
+    }
+
+    .info-item a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .info-item a:hover {
+      color: var(--color-accent);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .social-links a {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      color: var(--color-accent);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--color-bg);
+      padding: 3rem 4rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .footer-logo span {
+      color: var(--color-accent);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-social a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+
+    .footer-social a:hover {
+      color: var(--color-accent);
+    }
+
+    .footer-copyright {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Loader */
+    .loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--color-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-content {
+      text-align: center;
+    }
+
+    .loader-logo {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      margin-bottom: 1rem;
+    }
+
+    .loader-logo span {
+      color: var(--color-accent);
+    }
+
+    .loader-bar {
+      width: 200px;
+      height: 2px;
+      background: var(--color-border);
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .loader-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--color-accent);
+      animation: loading 1.5s ease-in-out infinite;
+    }
+
+    @keyframes loading {
+      0% { left: -100%; }
+      50% { left: 0%; }
+      100% { left: 100%; }
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .artists-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:nth-child(1), .gallery-item:nth-child(8) { grid-row: span 1; }
+      .gallery-item:nth-child(5) { grid-column: span 1; }
+      .studio-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 2rem; }
+      nav.scrolled { padding: 0.8rem 2rem; }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: var(--color-bg-secondary);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        transition: var(--transition);
+      }
+
+      .nav-links.active { right: 0; }
+
+      .nav-toggle { display: flex; z-index: 1001; }
+      .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+      .nav-toggle.active span:nth-child(2) { opacity: 0; }
+      .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+      section { padding: 5rem 2rem; }
+
+      .about-content { grid-template-columns: 1fr; gap: 2rem; }
+      .about-image { order: -1; max-width: 400px; margin: 0 auto; }
+      .artists-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .booking-form { padding: 2rem; }
+      .footer-content { flex-direction: column; gap: 1.5rem; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { font-size: 3rem; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .btn { width: 100%; max-width: 280px; text-align: center; }
+    }
+
+    /* Disable custom cursor on touch devices */
+    @media (pointer: coarse) {
+      .cursor, .cursor-glow { display: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Loader -->
+  <div class="loader">
+    <div class="loader-content">
+      <div class="loader-logo">196<span>9</span></div>
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Noise Overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor"></div>
+  <div class="cursor-glow"></div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#" class="logo">196<span>9</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">Om oss</a></li>
+      <li><a href="#artists">Kunstnere</a></li>
+      <li><a href="#gallery">Galleri</a></li>
+      <li><a href="#booking">Bestilling</a></li>
+      <li><a href="#contact">Kontakt</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Slå av/på navigasjon">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <p class="hero-subtitle">Egendesignet Tatoveringsstudio</p>
+      <h1 class="hero-title">
+        1969
+        <span>Tattoo</span>
+      </h1>
+      <p class="hero-description">Premium egendesignet tatoveringsstudio i Toftes gate, Oslo. Der kunst møter hud.</p>
+      <div class="hero-buttons">
+        <a href="#booking" class="btn btn-primary">Bestill time</a>
+        <a href="#artists" class="btn btn-secondary">Se kunstnere</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="section-header fade-in">
+      <p class="section-label">Vår historie</p>
+      <h2 class="section-title">Laget med presisjon</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="about-content">
+      <div class="about-text fade-in">
+        <p>Hos 1969 Tattoo tror vi at ethvert kunstverk fortjener å være like unikt som personen som bærer det. Vårt studio kombinerer gammel håndverkstradisjon med moderne teknikker, og skaper tatoveringer som varer.</p>
+        <p>Grunnlagt på prinsippene om kunstnerisk excellence og personlig uttrykk, tilbyr vårt private studio en intim atmosfære der kreativitet blomstrer. Hver kunstner bringer sin egen distinkte stil, men alle deler en forpliktelse til kvalitet, hygiene og kundetilfredshet.</p>
+        <p>Enten du søker et dristig blackwork-arbeid, intrikat linjearbeid eller et egendesignet motiv som forteller din historie, er våre erfarne kunstnere klare til å bringe din visjon til liv.</p>
+      </div>
+      <div class="about-image fade-in">
+        <div class="about-image-placeholder">1969</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Artists Section -->
+  <section class="artists" id="artists">
+    <div class="section-header fade-in">
+      <p class="section-label">Vårt team</p>
+      <h2 class="section-title">Kunstnerne</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="artists-grid">
+      <div class="artist-card fade-in">
+        <div class="artist-image">M</div>
+        <h3 class="artist-name">Marcus</h3>
+        <p class="artist-specialty">Blackwork & Dotwork</p>
+        <p class="artist-bio">Med over 15 års erfaring spesialiserer Marcus seg på dristige blackwork-arbeider og intrikate dotwork-mønstre. Hans arbeid kjennetegnes av presist linjearbeid og slående kontrast.</p>
+      </div>
+      <div class="artist-card fade-in">
+        <div class="artist-image">S</div>
+        <h3 class="artist-name">Sofia</h3>
+        <p class="artist-specialty">Fin linje & Illustrativ</p>
+        <p class="artist-bio">Sofia bringer en bakgrunn fra bildende kunst til sitt tatoveringsarbeid, og skaper delikate, illustrative arbeider som blander tradisjonelle teknikker med moderne design.</p>
+      </div>
+      <div class="artist-card fade-in">
+        <div class="artist-image">J</div>
+        <h3 class="artist-name">Jakob</h3>
+        <p class="artist-specialty">Tradisjonell & Neo-Tradisjonell</p>
+        <p class="artist-bio">Hentende inspirasjon fra klassisk amerikansk tradisjonell tatovering, skaper Jakob dristige, tidløse arbeider med et moderne twist. Hans levende farger og sterke komposisjoner er umiskjennelige.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery" id="gallery">
+    <div class="section-header fade-in">
+      <p class="section-label">Vårt arbeid</p>
+      <h2 class="section-title">Galleri</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">I</div>
+        <div class="gallery-overlay"><span>Blackwork</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">II</div>
+        <div class="gallery-overlay"><span>Fin linje</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">III</div>
+        <div class="gallery-overlay"><span>Dotwork</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">IV</div>
+        <div class="gallery-overlay"><span>Tradisjonell</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">V</div>
+        <div class="gallery-overlay"><span>Egdendesignet</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">VI</div>
+        <div class="gallery-overlay"><span>Neo-Tradisjonell</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">VII</div>
+        <div class="gallery-overlay"><span>Illustrativ</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <div class="gallery-placeholder">VIII</div>
+        <div class="gallery-overlay"><span>Portrett</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox">
+    <button class="lightbox-close">&times;</button>
+    <div class="lightbox-content">
+      <img src="" alt="Galleribilde">
+    </div>
+  </div>
+
+  <!-- Booking Section -->
+  <section class="booking" id="booking">
+    <div class="section-header fade-in">
+      <p class="section-label">Ta kontakt</p>
+      <h2 class="section-title">Bestill din økt</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="booking-form fade-in">
+      <form>
+        <div class="form-group">
+          <label for="name">Navn</label>
+          <input type="text" id="name" name="name" required placeholder="Ditt navn">
+        </div>
+        <div class="form-group">
+          <label for="email">E-post</label>
+          <input type="email" id="email" name="email" required placeholder="din@epost.no">
+        </div>
+        <div class="form-group">
+          <label for="artist">Ønsket kunstner</label>
+          <select id="artist" name="artist">
+            <option value="">Hvilken som helst</option>
+            <option value="marcus">Marcus - Blackwork & Dotwork</option>
+            <option value="sofia">Sofia - Fin linje & Illustrativ</option>
+            <option value="jakob">Jakob - Tradisjonell & Neo-Tradisjonell</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="date">Ønsket dato</label>
+          <input type="date" id="date" name="date">
+        </div>
+        <div class="form-group">
+          <label for="idea">Tatoveringside</label>
+          <textarea id="idea" name="idea" placeholder="Beskriv din tatoveringside, plassering, størrelse, stil..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary form-submit">Send forespørsel</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Studio Info Section -->
+  <section class="studio-info" id="contact">
+    <div class="section-header fade-in">
+      <p class="section-label">Besøk oss</p>
+      <h2 class="section-title">Studioinformasjon</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="studio-grid">
+      <div class="info-item fade-in">
+        <h3>Beliggenhet</h3>
+        <p>Toftes gate 15<br>0556 Oslo, Norge</p>
+      </div>
+      <div class="info-item fade-in">
+        <h3>Åpningstider</h3>
+        <p>Tirsdag - Lørdag<br>12:00 - 20:00<br>Søndag - Mandag: Stengt</p>
+      </div>
+      <div class="info-item fade-in">
+        <h3>Kontakt</h3>
+        <p>
+          <a href="mailto:hello@1969tattoo.no">hello@1969tattoo.no</a><br>
+          <a href="tel:+4722000000">+47 22 00 00 00</a>
+        </p>
+        <div class="social-links">
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">196<span>9</span></div>
+      <div class="footer-social">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+      </div>
+      <p class="footer-copyright">&copy; <span class="current-year"></span> 1969 Tattoo. Alle rettigheter reservert.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Loader
+      const loader = document.querySelector('.loader');
+      setTimeout(() => loader.classList.add('hidden'), 2000);
+
+      // Custom Cursor
+      const cursor = document.querySelector('.cursor');
+      const cursorGlow = document.querySelector('.cursor-glow');
+
+      if (cursor && cursorGlow) {
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          cursorGlow.style.left = e.clientX + 'px';
+          cursorGlow.style.top = e.clientY + 'px';
+        });
+
+        function animateCursor() {
+          const dx = mouseX - cursorX;
+          const dy = mouseY - cursorY;
+          cursorX += dx * 0.15;
+          cursorY += dy * 0.15;
+          cursor.style.left = cursorX - 10 + 'px';
+          cursor.style.top = cursorY - 10 + 'px';
+          requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        const interactiveElements = document.querySelectorAll('a, button, .gallery-item, input, textarea, select');
+        interactiveElements.forEach(el => {
+          el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+          el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+      }
+
+      // Scroll Progress
+      const scrollProgress = document.querySelector('.scroll-progress');
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+        scrollProgress.style.width = scrollPercent + '%';
+      });
+
+      // Sticky Navigation
+      const nav = document.querySelector('nav');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      });
+
+      // Mobile Navigation Toggle
+      const navToggle = document.querySelector('.nav-toggle');
+      const navLinks = document.querySelector('.nav-links');
+
+      if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+          navToggle.classList.toggle('active');
+          navLinks.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            navToggle.classList.remove('active');
+            navLinks.classList.remove('active');
+          });
+        });
+      }
+
+      // Smooth Scrolling
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // Fade-in Animation
+      const fadeElements = document.querySelectorAll('.fade-in');
+      const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      fadeElements.forEach(el => observer.observe(el));
+
+      // Gallery Lightbox
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      const lightbox = document.querySelector('.lightbox');
+      const lightboxImg = document.querySelector('.lightbox-content img');
+      const lightboxClose = document.querySelector('.lightbox-close');
+
+      if (lightbox && lightboxImg) {
+        galleryItems.forEach(item => {
+          item.addEventListener('click', () => {
+            const placeholder = item.querySelector('.gallery-placeholder');
+            if (placeholder) {
+              // Create gradient placeholder for lightbox
+              lightboxImg.style.display = 'none';
+              const content = lightbox.querySelector('.lightbox-content');
+              let placeholderDiv = content.querySelector('.lightbox-placeholder');
+              if (!placeholderDiv) {
+                placeholderDiv = document.createElement('div');
+                placeholderDiv.className = 'lightbox-placeholder';
+                placeholderDiv.style.cssText = 'width:400px;height:400px;background:linear-gradient(135deg,#1a1a1a,#0a0a0a);display:flex;align-items:center;justify-content:center;color:#2a2a2a;font-size:3rem;font-family:serif;border:1px solid #2a2a2a;';
+                placeholderDiv.textContent = '1969';
+                content.appendChild(placeholderDiv);
+              }
+            }
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+          });
+        });
+
+        if (lightboxClose) {
+          lightboxClose.addEventListener('click', closeLightbox);
+          lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+          });
+        }
+
+        function closeLightbox() {
+          lightbox.classList.remove('active');
+          document.body.style.overflow = '';
+          const placeholderDiv = lightbox.querySelector('.lightbox-placeholder');
+          if (placeholderDiv) placeholderDiv.remove();
+          lightboxImg.style.display = 'block';
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+            closeLightbox();
+          }
+        });
+      }
+
+      // Form Submission
+      const bookingForm = document.querySelector('.booking-form form');
+      if (bookingForm) {
+        bookingForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const submitBtn = bookingForm.querySelector('.form-submit');
+          const originalText = submitBtn.textContent;
+          submitBtn.textContent = 'Sender...';
+          submitBtn.disabled = true;
+
+          setTimeout(() => {
+            submitBtn.textContent = 'Melding sendt!';
+            submitBtn.style.background = '#2d8b2d';
+            bookingForm.reset();
+
+            setTimeout(() => {
+              submitBtn.textContent = originalText;
+              submitBtn.disabled = false;
+              submitBtn.style.background = '';
+            }, 3000);
+          }, 1500);
+        });
+      }
+
+      // Update Year
+      const currentYear = new Date().getFullYear();
+      document.querySelectorAll('.current-year').forEach(el => el.textContent = currentYear);
+
+      // Parallax Hero
+      const heroContent = document.querySelector('.hero-content');
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        if (heroContent && scrollY < window.innerHeight) {
+          heroContent.style.transform = `translateY(${scrollY * 0.3}px)`;
+          heroContent.style.opacity = 1 - (scrollY / window.innerHeight);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
